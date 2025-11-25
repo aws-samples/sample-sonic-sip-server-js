@@ -1,0 +1,94 @@
+'use strict';
+
+const AUDIO_CONFIGS = {
+    PCM_RATE: 24000,
+    PCMU_RATE: 8000,
+    PCMA_RATE: 8000,
+    PCMU_BYTES_PER_PACKET: 160,
+    BITS_PER_SAMPLE: 16
+};
+
+
+const RTP_CONSTANTS = {
+    MAX_SEQUENCE_NUMBER: 65536,
+    MAX_TIMESTAMP: 4294967295,
+    RTP_VERSION: 2,
+    RTP_HEADER_SIZE: 12,
+    KEEPALIVE_INTERVAL: 15000,
+    KEEPALIVE_PACKET_DELAY: 20
+};
+
+const AUDIO_BUFFER = {
+    MAX_BUFFER_PACKETS: 100,    // Allow larger buffer for burst handling
+    MIN_BUFFER_PACKETS: 1,      // Start sending with just 1 packet
+    TARGET_BUFFER_PACKETS: 4,   // Target 4 packets (80ms) for smooth playback
+    UNDERRUN_LOG_INTERVAL: 10
+};
+
+const CODEC_SILENCE_VALUES = {
+    PCMU: 0xFF,
+    PCMA: 0xD5
+};
+
+const PACKET_TIMING = {
+    LOG_INTERVAL_PACKETS: 50,  // Reduce from 100 for faster feedback
+    JITTER_THRESHOLD_MS: 50,   // Add jitter threshold
+    MAX_BURST_SIZE: 960        // Max 6 packets worth (120ms)
+};
+
+const SUPPORTED_LANGUAGES = ['en', 'de', 'es', 'it', 'fr'];
+
+const FILE_PATTERNS = {
+    METADATA_SUFFIX: '_metadata.json',
+    TRANSCRIPTS_FILENAME: 'transcripts.txt',
+    RECORDING_SUFFIX: '_recording.wav'
+};
+
+const TRANSCRIPT_PARSING = {
+    STARTED_AT_PREFIX: 'Started at:',
+    STARTED_AT_PATTERN: /Started at: (.+)/,
+    INTERRUPTED_MARKER: '"interrupted" : true',
+    INTERRUPTED_TEXT: '(interrupted)',
+    TRANSCRIPT_LINE_PATTERN: /^\[([^\]]+)\]\[([^\]]+)\]: (.+)$/
+};
+
+const MAGIC_NUMBERS = {
+    TIMESTAMP_SLICE_LENGTH: 19,
+    SESSION_ID_MULTIPLIER: 10000000000000000,
+    VOLUME_REDUCTION_FACTOR: 0.9,
+    TEXT_SUBSTRING_LENGTH: 30,
+    AUDIO_CONVERSION_OFFSET: 65536,
+    EIGHT_BIT_TO_SIXTEEN_BIT_MULTIPLIER: 256,
+    PCMU_SILENCE_VALUE: 0xFF,
+    PCMU_ALTERNATE_SILENCE_VALUE: 0x7F,
+    SLICE_NEGATIVE_OFFSET: -4,
+    MAX_PCMU_VALUE: 255,
+    RTP_PADDING_FLAG: 0x20,
+    RTP_EXTENSION_FLAG: 0x10,
+    RTP_VERSION_SHIFT: 6,
+    RTP_MARKER_FLAG: 0x80,
+    RTP_VERSION_MASK: 0x03,
+    RTP_CSRC_MASK: 0x0F,
+    RTP_PAYLOAD_TYPE_MASK: 0x7F,
+    SILENCE_THRESHOLD: 0.9,
+    EIGHT_BIT_BIAS: 128,
+    ZERO_VALUE: 0x00
+};
+
+const NOVA_CONFIG = {
+    INPUT_SAMPLE_RATE: 24000,
+    OUTPUT_SAMPLE_RATE: 24000,
+};
+
+module.exports = {
+    AUDIO_CONFIGS,
+    RTP_CONSTANTS,
+    AUDIO_BUFFER,
+    CODEC_SILENCE_VALUES,
+    PACKET_TIMING,
+    SUPPORTED_LANGUAGES,
+    FILE_PATTERNS,
+    TRANSCRIPT_PARSING,
+    MAGIC_NUMBERS,
+    NOVA_CONFIG
+};

@@ -1,0 +1,17 @@
+.kiro
+.claude
+**/.env
+**/node_modules
+**/logs/
+.vscode
+output
+**/*.log
+**/*.tar.gz
+test-recordings
+.version
+dashboard/dist
+src/ai/tools/gcal_keys/
+
+.DS_Store
+test/
+test/coverage/

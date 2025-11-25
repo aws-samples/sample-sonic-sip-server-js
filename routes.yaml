@@ -1,0 +1,6 @@
+# Default configuration - all users go to Nova Sonic
+default:
+  alias: user
+  languageTo: en
+  provider: NovaProvider
+

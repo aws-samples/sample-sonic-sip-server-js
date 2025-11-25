@@ -1,0 +1,16 @@
+{
+  "systemPrompt": "You are a friend. You and the user will engage in a spoken dialog exchanging the transcripts of a natural real-time conversation. Keep your responses short, generally two or three sentences for chatty scenarios.",
+  "features": {
+    "knowledgeBase": {
+      "enabled": true,
+      "id": "YOUR_KB_ID",
+      "region": "us-east-1"
+    }
+  },
+  "knowledgeBase": {
+    "id": "YOUR_KB_ID",
+    "region": "us-east-1"
+  },
+  "lastUpdated": "2025-10-14T19:18:56.880Z",
+  "version": "1.0.0"
+}
