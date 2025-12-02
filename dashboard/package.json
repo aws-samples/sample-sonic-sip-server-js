@@ -16,7 +16,7 @@
   "dependencies": {
     "@aws-sdk/client-bedrock-runtime": "^3.873.0",
     "cors": "^2.8.5",
-    "express": "^5.1.0",
+    "express": "^5.2.0",
     "lucide-react": "^0.263.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
